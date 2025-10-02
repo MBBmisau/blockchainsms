@@ -1,0 +1,4 @@
+- draft users and password
+- finish project
+- Create github repo
+- Send repo and project

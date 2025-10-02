@@ -1,0 +1,210 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard - BlockchainSMS{% endblock %}
+
+{% block page_title %}Student Dashboard{% endblock %}
+
+{% block breadcrumb %}
+<li class="breadcrumb-item active">Dashboard</li>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Welcome Card -->
+    <div class="col-12 mb-4">
+        <div class="card blockchain-card">
+            <div class="card-header bg-blockchain-primary text-white">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-graduation-cap mr-2"></i>
+                    Welcome to BlockchainSMS
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h4>Hello, {{ student.name|default:user.username }}! 👋</h4>
+                        <p class="mb-2">
+                            <strong>Student ID:</strong> 
+                            <span class="badge blockchain-badge">{{ student.student_id }}</span>
+                        </p>
+                        <p class="mb-2">
+                            <strong>Department:</strong> {{ student.department|default:"Not specified" }}
+                        </p>
+                        <p class="mb-0">
+                            <strong>Grade Level:</strong> {{ student.grade|default:"Not specified" }}
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="bg-blockchain-accent text-white p-3 rounded">
+                            <i class="fas fa-shield-alt fa-3x mb-2"></i>
+                            <h5>Blockchain Verified</h5>
+                            <small>All records are securely stored on blockchain</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row">
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-info">
+            <div class="inner">
+                <h3>{{ total_courses }}</h3>
+                <p>Total Courses</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-book"></i>
+            </div>
+            <a href="{% url 'enrollment_list' %}" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-success">
+            <div class="inner">
+                <h3>{{ completed_courses }}</h3>
+                <p>Completed Courses</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <a href="{% url 'enrollment_list' %}" class="small-box-footer">
+                More info <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-warning">
+            <div class="inner">
+                <h3>{{ gpa }}</h3>
+                <p>Current GPA</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <a href="#" class="small-box-footer">
+                View Details <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-6">
+        <div class="small-box bg-blockchain-accent">
+            <div class="inner text-white">
+                <h3>{{ current_semester }}</h3>
+                <p>Current Semester</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <a href="#" class="small-box-footer text-white">
+                View Schedule <i class="fas fa-arrow-circle-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Recent Enrollments -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-clipboard-list mr-1"></i>
+                    Recent Enrollments
+                </h3>
+            </div>
+            <div class="card-body p-0">
+                {% if recent_enrollments %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Course Code</th>
+                                <th>Course Name</th>
+                                <th>Enrollment Date</th>
+                                <th>Grade</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for enrollment in recent_enrollments %}
+                            <tr>
+                                <td>
+                                    <strong>{{ enrollment.course.course_code }}</strong>
+                                </td>
+                                <td>{{ enrollment.course.course_name }}</td>
+                                <td>{{ enrollment.enrollment_date|date:"M d, Y" }}</td>
+                                <td>
+                                    {% if enrollment.grade != '-' %}
+                                        <span class="badge badge-success">{{ enrollment.get_grade_display }}</span>
+                                    {% else %}
+                                        <span class="badge badge-secondary">Not Graded</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge badge-info">Active</span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center p-4">
+                    <i class="fas fa-book fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">No enrollments found.</p>
+                    <a href="{% url 'course_list' %}" class="btn btn-blockchain">Browse Courses</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-bolt mr-1"></i>
+                    Quick Actions
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'course_list' %}" class="btn btn-blockchain btn-lg mb-2">
+                        <i class="fas fa-search mr-2"></i>Browse Courses
+                    </a>
+                    <a href="{% url 'enrollment_list' %}" class="btn btn-outline-primary btn-lg mb-2">
+                        <i class="fas fa-list mr-2"></i>My Enrollments
+                    </a>
+                    <a href="{% url 'student_profile' %}" class="btn btn-outline-success btn-lg mb-2">
+                        <i class="fas fa-user-edit mr-2"></i>Update Profile
+                    </a>
+                    <button class="btn btn-outline-warning btn-lg">
+                        <i class="fas fa-download mr-2"></i>Download Transcript
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Blockchain Status -->
+        <div class="card mt-3 bg-light">
+            <div class="card-body text-center">
+                <i class="fas fa-link fa-2x text-blockchain-accent mb-2"></i>
+                <h5>Blockchain Network</h5>
+                <div class="progress mb-2">
+                    <div class="progress-bar bg-blockchain-accent" style="width: 100%"></div>
+                </div>
+                <small class="text-muted">All records are securely stored on blockchain</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

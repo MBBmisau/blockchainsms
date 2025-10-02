@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BlockchainSMS - Secure University Management System</title>
+    
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/css/bootstrap.min.css">
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/3.1.0/css/adminlte.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    
+    <style>
+        :root {
+            --blockchain-primary: #1a365d;
+            --blockchain-secondary: #2d3748;
+            --blockchain-accent: #00c9a7;
+            --blockchain-gold: #ffd700;
+            --blockchain-purple: #805ad5;
+        }
+        
+        .bg-blockchain-primary { background: linear-gradient(135deg, var(--blockchain-primary), #2c5282) !important; }
+        .bg-blockchain-secondary { background-color: var(--blockchain-secondary) !important; }
+        .bg-blockchain-accent { background: linear-gradient(135deg, var(--blockchain-accent), #00a88a) !important; }
+        .bg-blockchain-dark { background: linear-gradient(135deg, #0f172a, #1e293b) !important; }
+        
+        .text-blockchain-accent { color: var(--blockchain-accent) !important; }
+        .text-blockchain-gold { color: var(--blockchain-gold) !important; }
+        .text-blockchain-purple { color: var(--blockchain-purple) !important; }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--blockchain-primary) 0%, #2c5282 50%, var(--blockchain-accent) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(255,255,255,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
+        }
+        
+        .blockchain-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 201, 167, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 201, 167, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--blockchain-accent);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-blockchain {
+            background: linear-gradient(135deg, var(--blockchain-accent), var(--blockchain-purple));
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-blockchain:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 201, 167, 0.3);
+            color: white;
+        }
+        
+        .btn-outline-blockchain {
+            border: 2px solid var(--blockchain-accent);
+            color: var(--blockchain-accent);
+            background: transparent;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-blockchain:hover {
+            background: var(--blockchain-accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--blockchain-accent), var(--blockchain-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .blockchain-badge {
+            background: var(--blockchain-accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .nav-transparent {
+            background: rgba(26, 54, 93, 0.95) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-transparent.scrolled {
+            background: var(--blockchain-primary) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="hold-transition layout-top-nav">
+<div class="wrapper">
+
+    <!-- Navigation -->
+    <nav class="main-header navbar navbar-expand-lg navbar-dark nav-transparent">
+        <div class="container">
+            <a href="/" class="navbar-brand">
+                <i class="fas fa-link fa-lg"></i>
+                <strong>Blockchain</strong>SMS
+                <small class="ml-2">University</small>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#benefits">Benefits</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ml-2">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'student_dashboard' %}" class="btn btn-blockchain btn-sm">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-blockchain btn-sm">
+                                <i class="fas fa-sign-in-alt"></i> Student Login
+                            </a>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="blockchain-grid"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content animate__animated animate__fadeInLeft">
+                        <span class="blockchain-badge pulse-animation">
+                            <i class="fas fa-shield-alt mr-1"></i> Blockchain Powered
+                        </span>
+                        <h1 class="display-4 font-weight-bold mt-3 mb-4">
+                            Revolutionizing University Management with 
+                            <span class="text-blockchain-gold">Blockchain</span>
+                        </h1>
+                        <p class="lead mb-4">
+                            Secure, transparent, and immutable student records management. 
+                            Experience the future of educational administration with our 
+                            blockchain-powered school management system.
+                        </p>
+                        <div class="hero-buttons">
+                            {% if user.is_authenticated %}
+                                <a href="{% url 'student_dashboard' %}" class="btn btn-blockchain btn-lg mr-3">
+                                    <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                                </a>
+                            {% else %}
+                                <a href="{% url 'login' %}" class="btn btn-blockchain btn-lg mr-3">
+                                    <i class="fas fa-user-graduate"></i> Student Portal
+                                </a>
+                                <a href="#features" class="btn btn-outline-light btn-lg">
+                                    <i class="fas fa-play-circle"></i> Learn More
+                                </a>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="mt-5">
+                            <div class="row">
+                                <div class="col-4">
+                                    <div class="text-center">
+                                        <h3 class="stat-number">10K+</h3>
+                                        <small class="text-light">Students</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="text-center">
+                                        <h3 class="stat-number">100%</h3>
+                                        <small class="text-light">Secure</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="text-center">
+                                        <h3 class="stat-number">24/7</h3>
+                                        <small class="text-light">Access</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image text-center animate__animated animate__fadeInRight">
+                        <div class="floating-animation">
+                            <div class="bg-white rounded-lg p-4 shadow-lg" style="transform: rotate(5deg);">
+                                <i class="fas fa-link fa-6x text-blockchain-accent mb-3"></i>
+                                <h4 class="text-dark">Blockchain Verified</h4>
+                                <p class="text-muted mb-0">Immutable Student Records</p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-center">
+                                <div class="bg-light rounded-circle p-3 mx-2 shadow">
+                                    <i class="fas fa-graduation-cap fa-2x text-blockchain-purple"></i>
+                                </div>
+                                <div class="bg-light rounded-circle p-3 mx-2 shadow">
+                                    <i class="fas fa-certificate fa-2x text-blockchain-gold"></i>
+                                </div>
+                                <div class="bg-light rounded-circle p-3 mx-2 shadow">
+                                    <i class="fas fa-lock fa-2x text-blockchain-accent"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <span class="blockchain-badge">WHY CHOOSE US</span>
+                    <h2 class="display-5 font-weight-bold mt-3">Revolutionary Features</h2>
+                    <p class="lead">Powered by blockchain technology for ultimate security and transparency</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100 animate__animated animate__fadeInUp">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-shield-alt fa-3x text-blockchain-accent"></i>
+                            </div>
+                            <h4 class="font-weight-bold">Immutable Records</h4>
+                            <p class="text-muted">
+                                Student records stored on blockchain cannot be altered or tampered with, 
+                                ensuring complete data integrity and trust.
+                            </p>
+                            <span class="badge badge-success">Secure</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100 animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-graduation-cap fa-3x text-blockchain-purple"></i>
+                            </div>
+                            <h4 class="font-weight-bold">Digital Credentials</h4>
+                            <p class="text-muted">
+                                Issue and verify degrees, certificates, and transcripts as 
+                                digital assets on the blockchain.
+                            </p>
+                            <span class="badge badge-primary">Verified</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card feature-card h-100 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-bolt fa-3x text-blockchain-gold"></i>
+                            </div>
+                            <h4 class="font-weight-bold">Instant Verification</h4>
+                            <p class="text-muted">
+                                Employers and institutions can instantly verify student 
+                                credentials without contacting the university.
+                            </p>
+                            <span class="badge badge-warning">Fast</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-5 bg-blockchain-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <span class="blockchain-badge">PROCESS</span>
+                    <h2 class="display-5 font-weight-bold mt-3">How BlockchainSMS Works</h2>
+                    <p class="lead">A seamless integration of blockchain technology in education management</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 text-center mb-4">
+                    <div class="process-step">
+                        <div class="step-number bg-blockchain-accent rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-user-plus fa-2x"></i>
+                        </div>
+                        <h5>1. Student Enrollment</h5>
+                        <p class="text-light">Students register and their identity is verified on the blockchain</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 text-center mb-4">
+                    <div class="process-step">
+                        <div class="step-number bg-blockchain-accent rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-book fa-2x"></i>
+                        </div>
+                        <h5>2. Academic Records</h5>
+                        <p class="text-light">Grades, courses, and achievements are recorded as blockchain transactions</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 text-center mb-4">
+                    <div class="process-step">
+                        <div class="step-number bg-blockchain-accent rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-certificate fa-2x"></i>
+                        </div>
+                        <h5>3. Digital Credentials</h5>
+                        <p class="text-light">Degrees and certificates issued as NFTs on the blockchain</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 text-center mb-4">
+                    <div class="process-step">
+                        <div class="step-number bg-blockchain-accent rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                             style="width: 80px; height: 80px;">
+                            <i class="fas fa-search fa-2x"></i>
+                        </div>
+                        <h5>4. Instant Verification</h5>
+                        <p class="text-light">Anyone can verify credentials instantly using blockchain explorer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <span class="blockchain-badge">BENEFITS</span>
+                    <h2 class="display-5 font-weight-bold mt-3">Transform Your Educational Experience</h2>
+                    <p class="lead mb-4">Blockchain technology brings unprecedented benefits to university management</p>
+                    
+                    <div class="benefit-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-check-circle fa-2x text-blockchain-accent mr-3 mt-1"></i>
+                            <div>
+                                <h5>Eliminate Fraud</h5>
+                                <p class="text-muted mb-0">Prevent degree forgery and credential fraud with immutable records</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-check-circle fa-2x text-blockchain-accent mr-3 mt-1"></i>
+                            <div>
+                                <h5>Global Verification</h5>
+                                <p class="text-muted mb-0">Verify credentials anywhere in the world without university contact</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <i class="fas fa-check-circle fa-2x text-blockchain-accent mr-3 mt-1"></i>
+                            <div>
+                                <h5>Student Ownership</h5>
+                                <p class="text-muted mb-0">Students own and control access to their educational records</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="{% url 'login' %}" class="btn btn-blockchain btn-lg mt-3">
+                        <i class="fas fa-rocket"></i> Get Started Today
+                    </a>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="benefits-visual text-center">
+                        <div class="bg-blockchain-primary rounded-lg p-5 text-white shadow-lg">
+                            <i class="fas fa-link fa-5x mb-4 text-blockchain-accent"></i>
+                            <h3>Blockchain Verified</h3>
+                            <p class="mb-0">Every transaction is permanently recorded and publicly verifiable</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-blockchain-accent text-white">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="display-5 font-weight-bold mb-4">Ready to Experience the Future of Education?</h2>
+                    <p class="lead mb-4">
+                        Join thousands of students and institutions already using BlockchainSMS for secure, 
+                        transparent educational management.
+                    </p>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'student_dashboard' %}" class="btn btn-light btn-lg">
+                            <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-light btn-lg mr-3">
+                            <i class="fas fa-user-graduate"></i> Student Login
+                        </a>
+                        <a href="#contact" class="btn btn-outline-light btn-lg">
+                            <i class="fas fa-info-circle"></i> Learn More
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blockchain-primary text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4>
+                        <i class="fas fa-link"></i>
+                        <strong>Blockchain</strong>SMS
+                    </h4>
+                    <p class="text-light">
+                        Revolutionizing university management through blockchain technology. 
+                        Secure, transparent, and immutable educational records.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="text-light mr-3"><i class="fab fa-twitter fa-2x"></i></a>
+                        <a href="#" class="text-light mr-3"><i class="fab fa-linkedin fa-2x"></i></a>
+                        <a href="#" class="text-light mr-3"><i class="fab fa-github fa-2x"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#features" class="text-light">Features</a></li>
+                        <li><a href="#how-it-works" class="text-light">How It Works</a></li>
+                        <li><a href="#benefits" class="text-light">Benefits</a></li>
+                        <li><a href="#contact" class="text-light">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>For Students</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'login' %}" class="text-light">Student Portal</a></li>
+                        <li><a href="#" class="text-light">Course Catalog</a></li>
+                        <li><a href="#" class="text-light">Academic Calendar</a></li>
+                        <li><a href="#" class="text-light">Support Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled text-light">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> University District</li>
+                        <li><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope mr-2"></i> info@blockchainsms.edu</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="bg-light">
+            
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0">
+                        &copy; 2024 BlockchainSMS University. All rights reserved. 
+                        <span class="text-blockchain-accent">Powered by Blockchain Technology</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<!-- JavaScript -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/admin-lte/3.1.0/js/adminlte.min.js"></script>
+
+<script>
+    // Navbar scroll effect
+    $(window).scroll(function() {
+        if ($(this).scrollTop() > 100) {
+            $('.nav-transparent').addClass('scrolled');
+        } else {
+            $('.nav-transparent').removeClass('scrolled');
+        }
+    });
+
+    // Smooth scrolling
+    $('a[href*="#"]').on('click', function(e) {
+        e.preventDefault();
+        $('html, body').animate(
+            {
+                scrollTop: $($(this).attr('href')).offset().top - 70,
+            },
+            500,
+            'linear'
+        );
+    });
+
+    // Animation on scroll
+    $(document).ready(function() {
+        $('.animate__animated').each(function() {
+            $(this).attr('data-aos', 'fade-up');
+        });
+    });
+</script>
+</body>
+</html>
